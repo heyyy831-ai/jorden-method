@@ -136,12 +136,7 @@
           </div>
         </div>
         <ul id="home-news" class="divide-y divide-slate-100 -my-4">
-<li class="py-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6"><span class="text-xs font-semibold text-skyaccent-600 shrink-0 w-28">2025年4月14日</span><a href="news-1360.html" class="text-sm text-slate-700 leading-snug hover:text-skyaccent-600">英検１級保持の生徒さんが難関の国際的な医科大学に合格！</a></li>
-<li class="py-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6"><span class="text-xs font-semibold text-skyaccent-600 shrink-0 w-28">2025年3月15日</span><a href="news-1355.html" class="text-sm text-slate-700 leading-snug hover:text-skyaccent-600">生徒さんが超難関の国立大学医学部現役合格！</a></li>
-<li class="py-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6"><span class="text-xs font-semibold text-skyaccent-600 shrink-0 w-28">2025年1月24日</span><a href="news-1341.html" class="text-sm text-slate-700 leading-snug hover:text-skyaccent-600">共通テストの英語でリーディングとリスニングが両方とも満点でした！</a></li>
-<li class="py-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6"><span class="text-xs font-semibold text-skyaccent-600 shrink-0 w-28">2024年12月18日</span><a href="news-1317.html" class="text-sm text-slate-700 leading-snug hover:text-skyaccent-600">この夏に出版された『英会話のための基本英文法完全マスター』が、はや重版となりました。</a></li>
-<li class="py-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6"><span class="text-xs font-semibold text-skyaccent-600 shrink-0 w-28">2024年12月17日</span><a href="news-1312.html" class="text-sm text-slate-700 leading-snug hover:text-skyaccent-600">新刊書『ジョーデンメソッドによる英語教育with ChatGPT』（大学教育出版）がAMAZONより予約可能となりました。</a></li>
-<li class="py-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6"><span class="text-xs font-semibold text-skyaccent-600 shrink-0 w-28">2024年9月3日</span><a href="news-1300.html" class="text-sm text-slate-700 leading-snug hover:text-skyaccent-600">英語の先生も僕の英語プログラムを履修</a></li>
+<li class="py-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6"><span class="text-xs font-semibold text-skyaccent-600 shrink-0 w-28">2026年11月29日</span><a href="news-20261129-2.html" class="text-sm text-slate-700 leading-snug hover:text-skyaccent-600">元米原塾の生徒さんで今年２人目の英検１級合格者が出ました！</a></li>
         </ul>
         <div style="margin-top:2rem;padding-top:1rem;border-top:1px solid #f1f5f9;text-align:right">
           <a href="news.html" class="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 hover:text-skyaccent-600 transition-colors">
@@ -181,7 +176,7 @@
       if (ul && typeof NEWS_LIST !== 'undefined') {
         var esc = function (s) { var e = document.createElement('span'); e.textContent = s; return e.innerHTML; };
         var jp = function (d) { var p = d.split('-'); return p[0] + '年' + (+p[1]) + '月' + (+p[2]) + '日'; };
-        ul.innerHTML = NEWS_LIST.slice(0, 6).map(function (n) {
+        ul.innerHTML = NEWS_LIST.filter(function (n) { return n.file === 'news-20261129-2.html'; }).map(function (n) {
           return '<li class="py-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6"><span class="text-xs font-semibold text-skyaccent-600 shrink-0 w-28">' + jp(n.date) +
                  '</span><a href="' + n.file + '" class="text-sm text-slate-700 leading-snug hover:text-skyaccent-600">' + esc(n.title) + '</a></li>';
         }).join('');
