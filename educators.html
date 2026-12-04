@@ -116,6 +116,58 @@
 </div>
 </section>
 
+<section id="slides">
+<span class="sec-label">SLIDES</span>
+<h2 class="sec">「使える言語」はどう育つのか？ ― ジョーデン・メソッドから学ぶ、日本英語教育の未来</h2>
+<p>ジョーデン・メソッドの考え方と、日本の英語教育（中学1年生）への応用モデルを13枚のスライドにまとめました。左右の矢印、またはスライドの左右をクリックして進めてください。</p>
+<style>
+.sv{margin:1rem 0 1.4rem}
+.sv-stage{position:relative;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#f8fafc;aspect-ratio:1376/768;box-shadow:0 8px 24px -16px rgba(15,31,61,.45)}
+.sv-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0;border:0;border-radius:0;box-shadow:none;max-width:none}
+.sv-zone{position:absolute;top:0;bottom:0;width:30%;cursor:pointer;background:transparent;border:0;padding:0}
+.sv-zone.prev{left:0}.sv-zone.next{right:0}
+.sv-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(29,43,79,.78);color:#fff;font-size:20px;line-height:40px;text-align:center;cursor:pointer;padding:0}
+.sv-btn:hover{background:#1d2b4f}.sv-btn.prev{left:10px}.sv-btn.next{right:10px}
+.sv-btn[disabled]{opacity:.25;cursor:default}
+.sv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .8rem;margin:.6rem 0 0;font-size:.85rem;color:#5b6573}
+.sv-thumbs{display:flex;gap:6px;overflow-x:auto;padding:.6rem 0 .2rem}
+.sv-thumbs button{flex:0 0 auto;width:92px;aspect-ratio:1376/768;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:#fff;opacity:.6}
+.sv-thumbs button.on{border-color:#b8700c;opacity:1}
+.sv-thumbs img{width:100%;height:100%;object-fit:cover;display:block;margin:0;border:0;border-radius:0;box-shadow:none}
+.sv-full{background:none;border:1px solid #cbd5e1;border-radius:6px;padding:.25rem .6rem;font-size:.8rem;cursor:pointer;color:#1d2b4f}
+</style>
+<div class="sv" id="sv">
+<div class="sv-stage" tabindex="0" aria-label="スライド">
+<img id="sv-img" src="assets/slides/slide-01.jpg" alt="スライド 1">
+<button class="sv-zone prev" aria-label="前のスライド"></button><button class="sv-zone next" aria-label="次のスライド"></button>
+<button class="sv-btn prev" aria-label="前のスライド">‹</button><button class="sv-btn next" aria-label="次のスライド">›</button>
+</div>
+<div class="sv-bar"><span id="sv-count" style="white-space:nowrap">1 / 13</span><span style="display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center"><button class="sv-full" id="sv-fs">全画面で見る</button><a href="jorden-method-slides.pdf" target="_blank" rel="noopener">PDFでダウンロード（約8MB）</a></span></div>
+<div class="sv-thumbs" id="sv-thumbs"></div>
+</div>
+<script>
+(function(){
+  var N=13,i=0,img=document.getElementById('sv-img'),cnt=document.getElementById('sv-count'),th=document.getElementById('sv-thumbs'),root=document.getElementById('sv');
+  function src(k){return 'assets/slides/slide-'+(k<9?'0':'')+(k+1)+'.jpg';}
+  for(var k=0;k<N;k++){var b=document.createElement('button');b.setAttribute('aria-label','スライド '+(k+1));b.innerHTML='<img loading="lazy" src="'+src(k)+'" alt="">';(function(k){b.onclick=function(){go(k);};})(k);th.appendChild(b);}
+  function go(k){if(k<0||k>=N)return;i=k;img.src=src(k);img.alt='スライド '+(k+1);cnt.textContent=(k+1)+' / '+N;
+    [].forEach.call(th.children,function(e,j){e.classList.toggle('on',j===k);});
+    root.querySelectorAll('.prev').forEach(function(e){if(e.classList.contains('sv-btn'))e.disabled=k===0;});
+    root.querySelectorAll('.next').forEach(function(e){if(e.classList.contains('sv-btn'))e.disabled=k===N-1;});
+    var t=th.children[k];if(t&&t.scrollIntoView)th.scrollLeft=t.offsetLeft-th.clientWidth/2+t.clientWidth/2;
+    if(k+1<N){var p=new Image();p.src=src(k+1);}}
+  root.querySelectorAll('.prev').forEach(function(e){e.onclick=function(){go(i-1);};});
+  root.querySelectorAll('.next').forEach(function(e){e.onclick=function(){go(i+1);};});
+  var st=root.querySelector('.sv-stage');
+  st.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1);});
+  var x0=null;st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x0=null;});
+  document.getElementById('sv-fs').onclick=function(){var el=st;try{(el.requestFullscreen||el.webkitRequestFullscreen).call(el);}catch(e){window.open(img.src,'_blank');}};
+  go(0);
+})();
+</script>
+</section>
+
 <section>
 <span class="sec-label">CONTACT</span>
 <div class="note"><p style="margin:0">ジョーデン・メソッド援用法についてのご質問は、<a href="courses.html#contact-form">問い合わせ</a>のページからお気軽にご連絡ください。</p></div>
