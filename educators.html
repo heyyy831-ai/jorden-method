@@ -138,17 +138,17 @@
 </style>
 <div class="sv" id="sv">
 <div class="sv-stage" tabindex="0" aria-label="スライド">
-<img id="sv-img" src="assets/slides/slide-01.jpg" alt="スライド 1">
+<img id="sv-img" src="assets/slides/slide-01.jpg?v=2" alt="スライド 1">
 <button class="sv-zone prev" aria-label="前のスライド"></button><button class="sv-zone next" aria-label="次のスライド"></button>
 <button class="sv-btn prev" aria-label="前のスライド">‹</button><button class="sv-btn next" aria-label="次のスライド">›</button>
 </div>
-<div class="sv-bar"><span id="sv-count" style="white-space:nowrap">1 / 13</span><span style="display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center"><button class="sv-full" id="sv-fs">全画面で見る</button><a href="jorden-method-slides.pdf" target="_blank" rel="noopener">PDFでダウンロード（約8MB）</a></span></div>
+<div class="sv-bar"><span id="sv-count" style="white-space:nowrap">1 / 13</span><span style="display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center"><button class="sv-full" id="sv-fs">全画面で見る</button><a href="jorden-method-slides.pdf?v=2" target="_blank" rel="noopener">PDFでダウンロード（約2MB）</a></span></div>
 <div class="sv-thumbs" id="sv-thumbs"></div>
 </div>
 <script>
 (function(){
   var N=13,i=0,img=document.getElementById('sv-img'),cnt=document.getElementById('sv-count'),th=document.getElementById('sv-thumbs'),root=document.getElementById('sv');
-  function src(k){return 'assets/slides/slide-'+(k<9?'0':'')+(k+1)+'.jpg';}
+  function src(k){return 'assets/slides/slide-'+(k<9?'0':'')+(k+1)+'.jpg?v=2';}
   for(var k=0;k<N;k++){var b=document.createElement('button');b.setAttribute('aria-label','スライド '+(k+1));b.innerHTML='<img loading="lazy" src="'+src(k)+'" alt="">';(function(k){b.onclick=function(){go(k);};})(k);th.appendChild(b);}
   function go(k){if(k<0||k>=N)return;i=k;img.src=src(k);img.alt='スライド '+(k+1);cnt.textContent=(k+1)+' / '+N;
     [].forEach.call(th.children,function(e,j){e.classList.toggle('on',j===k);});
